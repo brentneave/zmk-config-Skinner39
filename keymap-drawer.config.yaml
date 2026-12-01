@@ -1,0 +1,19 @@
+parse_config:
+  raw_binding_map:
+    "&mkp MB1": "CLICK L"
+    "&mkp MB2": "CLICK R"
+    "&bootloader": BOOT
+    "&bt BT_SEL 0": "BT 0"
+    "&bt BT_SEL 1": "BT 1"
+    "&bt BT_SEL 2": "BT 2"
+    "&bt BT_SEL 3": "BT 3"
+    "&tog 2": {t: SNIPE, h: toggle}
+    "&to 0": BASE
+    "&select_layer 0": BASE
+    "&select_layer 1": {t: BT, h: lock}
+    "&select_layer 3": {t: NAV, h: lock}
+    "&select_layer 4": {t: SYM, h: lock}
+    "&select_layer 5": {t: NUM, h: lock}
+    "&select_layer 7": {t: FN, h: lock}
+draw_config:
+  style_layer_activators: false

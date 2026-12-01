@@ -64,6 +64,31 @@ https://www.baj.r.jp/battery/safety/safety16.html
 
 ## 設定ガイド
 
+### Custom keymap
+
+![Skinner39 keymap layers](keymap.svg)
+
+Small labels indicate hold actions or identify sticky, lock and toggle choices; ▽ means the binding is inherited from a lower layer, and unshaded blank keys are disabled. Shading indicates a typical held layer activator; layers can also be locked.
+
+- Tap the middle left thumb for Enter (0 on NUM) or the middle right thumb for Space. Hold the left thumb for the layer menu or the right thumb for MODS; either hold enables trackball scrolling.
+- While holding the left thumb, select a layer on the right home row: N = NAV, E = NUM, I = SYM, O = BASE. On the row below, M = Bluetooth, comma = FN and dot toggles SNIPE. Release the thumb to keep the selected layer locked.
+- While holding the right thumb, tap A, R, S or T for one-shot Shift, Ctrl, Alt or GUI, respectively.
+- SNIPE slows trackball movement until toggled off or another layer is selected from the menu, including BASE. Scrolling takes priority over SNIPE while the menu, MODS, NAV, SYM or NUM is active.
+- Moving the trackball outside scroll mode switches to MOUSE, preserving SNIPE if active. MOUSE stays active until another layer is selected.
+- On MOUSE, S is left-click and R is right-click; hold a middle thumb to scroll. The other home-row modifiers pass through; Left Alt and Left Ctrl are unavailable on MOUSE.
+- On SYM, the left hand is transparent and dot is at the quote position. The thumb keys inherit their base bindings except for 0 on NUM.
+- On NUM, the right home row provides keypad +, -, *, and / while retaining the home-row hold modifiers; = is on the bottom right pinky key.
+- ZMK Studio saved keymap changes can override the firmware keymap; reset them in Studio if necessary.
+
+To regenerate the picture with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) 0.23.0:
+
+```sh
+keymap -c keymap-drawer.config.yaml parse -z config/skinner39.keymap -c 10 \
+  -l COLEMAK BT SNIPE NAV SYM NUM MOUSE FN LAYERS SCROLL MODS |
+  keymap -c keymap-drawer.config.yaml draw -j config/skinner39.json -o keymap.svg - \
+    -s COLEMAK BT NAV SYM NUM MOUSE FN LAYERS MODS
+```
+
  Skinner39の設定方法
 
 ·左手側がメインユニットです。

@@ -1,0 +1,5 @@
+description: Switch to the mouse layer on trackball movement
+
+compatible: "skinner39,input-processor-auto-mouse"
+
+include: ip_two_param.yaml

@@ -45,6 +45,13 @@ nice_view_spi: &spi2 {
 };
 
 / {
+	input_processors {
+		auto_mouse: auto_mouse {
+			compatible = "skinner39,input-processor-auto-mouse";
+			#input-processor-cells = <2>;
+		};
+	};
+
 	chosen {
 		zmk,physical-layout = &matrix_physical_layout;
 	};
@@ -72,17 +79,15 @@ nice_view_spi: &spi2 {
 
 &pmw_listener {
 	status = "okay";
+	input-processors = <&auto_mouse 6 2>;
 
-	// when layer 4 or 5 is active, the trackball will act as a mouse wheel
+	// Scrolling takes priority when NAV, SYM, NUM, LAYERS, SCROLL or MODS is active.
 	scroller {
-		layers = <4 5>;
+		layers = <3 4 5 8 9 10>;
 		input-processors = <&zip_xy_scaler 1 32>, <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_to_scroll_mapper>;
 	};
-	// default when layer 3 is active, the trackball will move more slowly
-		snipe {
-		layers = <3>;
-		input-processors = <&zip_xy_scaler 1 3>;
+	snipe {
+		layers = <2>;
+		input-processors = <&auto_mouse 6 2>, <&zip_xy_scaler 1 3>;
 	};
-	// temp layer when trackball is used, 2 is layer index, and 2000 is the time which the layer will deactivate when no input events is emitted
-	      //  input-processors = <&zip_temp_layer 4 2000>;
 };

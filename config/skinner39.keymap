@@ -41,6 +41,16 @@
 };
 
 / {
+    combos {
+        compatible = "zmk,combos";
+
+        base_combo {
+            timeout-ms = <50>;
+            key-positions = <34 37>;
+            bindings = <&to BASE>;
+        };
+    };
+
     behaviors {
         layer_off: layer_off {
             compatible = "zmk,behavior-toggle-layer";
@@ -121,9 +131,9 @@ NAV_KEYS
             label = "NUM";
             bindings = <
 &trans          &kp N7          &kp N8              &kp N9              &trans                                      &trans          &trans          &trans          &trans          &trans
-&trans          &mt LCTRL N4    &mt LALT N5         &mt LGUI N6         &trans                                      &trans          &mt RGUI KP_PLUS &mt RALT KP_MINUS &mt RCTRL KP_MULTIPLY &mt RSHIFT KP_DIVIDE
+&kp N0          &mt LCTRL N4    &mt LALT N5         &mt LGUI N6         &trans                                      &trans          &mt RGUI KP_PLUS &mt RALT KP_MINUS &mt RCTRL KP_MULTIPLY &mt RSHIFT KP_DIVIDE
 &trans          &kp N1          &kp N2              &kp N3              &trans                                      &trans          &trans          &trans          &trans          &kp EQUAL
-&trans          &trans          &trans              &trans              &lt LAYERS N0   &trans          &trans      &trans                                                          &trans
+&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;
         };
 
@@ -151,7 +161,7 @@ NAV_KEYS
             label = "LAYERS";
             bindings = <
 &trans          &trans          &trans              &trans              &trans                                      &trans          &trans          &trans          &trans          &trans
-&trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &select_layer BASE
+&trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &trans
 &trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer BT &select_layer FN &tog SNIPE      &trans
 &trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;

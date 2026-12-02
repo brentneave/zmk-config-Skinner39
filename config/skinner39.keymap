@@ -13,7 +13,6 @@
 #define FN 7
 #define LAYERS 8
 #define SCROLL 9
-#define MODS 10
 
 #define TRANSPARENT_KEYS \
 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans \
@@ -88,7 +87,7 @@
 &kp Q           &kp W           &kp F               &kp P               &kp G                                       &kp J           &kp L           &kp U         &kp Y           &kp SINGLE_QUOTE
 &mt LSHIFT A    &mt LCTRL R     &mt LALT S          &mt LGUI T          &kp D                                       &kp H           &mt RGUI N      &mt RALT E    &mt RCTRL I     &mt RSHIFT O
 &kp Z           &kp X           &kp C               &kp V               &kp B                                       &kp K           &kp M           &kp COMMA     &kp DOT         &kp SLASH
-&trans          &trans          &trans              &trans              &lt LAYERS ENTER &trans         &trans      &lt MODS SPACE                                                  &trans
+&trans          &trans          &trans              &trans              &lt LAYERS ENTER &trans         &trans      &lt LAYERS SPACE                                                  &trans
             >;
         };
 
@@ -161,25 +160,15 @@ NAV_KEYS
             label = "LAYERS";
             bindings = <
 &trans          &trans          &trans              &trans              &trans                                      &trans          &trans          &trans          &trans          &trans
-&trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &trans
+&sk LSHIFT      &sk LCTRL       &sk LALT            &sk LGUI            &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &trans
 &trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer BT &select_layer FN &tog SNIPE      &trans
-&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
+&trans          &trans          &trans              &trans              &to BASE        &trans          &trans      &to BASE                                                        &trans
             >;
         };
 
         scroll_layer {
             label = "SCROLL";
             bindings = <TRANSPARENT_KEYS>;
-        };
-
-        mods_layer {
-            label = "MODS";
-            bindings = <
-&trans          &trans          &trans              &trans              &trans                                      &trans          &trans          &trans          &trans          &trans
-&sk LSHIFT      &sk LCTRL       &sk LALT            &sk LGUI            &trans                                      &trans          &trans          &trans          &trans          &trans
-&trans          &trans          &trans              &trans              &trans                                      &trans          &trans          &trans          &trans          &trans
-&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
-            >;
         };
     };
 };

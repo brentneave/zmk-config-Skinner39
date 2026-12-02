@@ -77,7 +77,7 @@ Small labels indicate hold actions or identify sticky, lock and toggle choices; 
 - Moving the trackball outside NAV switches to MOUSE, including from LAYERS, SYM or NUM, preserving SNIPE if active. MOUSE stays active until another layer is selected.
 - On MOUSE, S is left-click and R is right-click; hold a middle thumb to scroll. The other home-row modifiers pass through; Left Alt and Left Ctrl are unavailable on MOUSE.
 - On SYM, shifted numbers occupy the same left-hand positions as numbers on NUM, with home-row hold modifiers preserved. Dot is at the quote position. The thumb keys are transparent.
-- On NUM, the digits use keypad keycodes, with 0 on the left-pinky home key (A position). Depending on the host, Num Lock may need to be enabled for numeric input. The right home row provides keypad +, -, *, and / while retaining the home-row hold modifiers; = is on the bottom right pinky key.
+- On NUM, the digits use regular number keycodes, with 0 on the left-pinky home key (A position). The right home row provides +, -, *, and / using regular characters while retaining the home-row hold modifiers; = is on the bottom right pinky key.
 - ZMK Studio saved keymap changes can override the firmware keymap; reset them in Studio if necessary, especially after the layer order changes.
 
 To regenerate the picture with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) 0.23.0:

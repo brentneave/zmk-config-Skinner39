@@ -10,12 +10,12 @@ parse_config:
     "&tog 2": {t: SNIPE, h: toggle}
     "&to 0": BASE
     "&nav_hold 7": NAV
-    "&sl 0": BASE
-    "&sl 1": {t: BT, h: lock}
-    "&sl 3": {t: SYM, h: lock}
-    "&sl 4": {t: NUM, h: lock}
-    "&sl 5": {t: MOUSE, h: lock}
-    "&sl 6": {t: FN, h: lock}
-    "&sl 7": {t: NAV, h: lock}
+    "&lset 0": BASE
+    "&lset 1": {t: BT, h: lock}
+    "&lset 3": {t: SYM, h: lock}
+    "&lset 4": {t: NUM, h: lock}
+    "&lset 5": {t: MOUSE, h: lock}
+    "&lset 6": {t: FN, h: lock}
+    "&lset 7": {t: NAV, h: lock}
 draw_config:
   style_layer_activators: false

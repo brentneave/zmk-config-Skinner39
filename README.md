@@ -70,21 +70,21 @@ https://www.baj.r.jp/battery/safety/safety16.html
 
 Small labels indicate hold actions or identify sticky, lock and toggle choices; ▽ means the binding is inherited from a lower layer, and unshaded blank keys are disabled. Shading indicates a typical held layer activator; layers can also be locked.
 
-- Tap the middle left thumb for Enter or the middle right thumb for Space. Hold either middle thumb for the combined layer menu and sticky-modifier layer; either hold enables trackball scrolling.
-- While holding one middle thumb to access LAYERS, tap the other middle thumb to return to BASE.
-- While holding either middle thumb, select a layer on the right home row: N = NAV, E = NUM, I = SYM. On the row below, M = Bluetooth, comma = FN and dot toggles SNIPE. Release the thumb to keep the selected layer locked. On the left home row, A, R, S or T applies one-shot Shift, Ctrl, Alt or GUI, respectively.
-- SNIPE slows trackball movement until toggled off, another layer is selected from the menu, or you return to BASE. Scrolling takes priority over SNIPE while LAYERS is active.
-- Moving the trackball outside LAYERS switches to MOUSE, including from NAV, SYM or NUM, preserving SNIPE if active. MOUSE stays active until another layer is selected.
+- Tap the middle left thumb for Enter or the middle right thumb for Space. Hold either middle thumb for NAV and trackball scrolling.
+- On BASE, tap Z or / normally, or hold either for the combined layer menu and sticky-modifier layer. On LAYERS, tap the right home-row pinky to return to BASE.
+- While holding the menu, select a layer on the right home row: N = NAV, E = NUM, I = SYM. On the row below, M = Bluetooth, comma = FN and dot toggles SNIPE. Release the menu key to keep the selected layer locked. On the left home row, A, R, S or T applies one-shot Shift, Ctrl, Alt or GUI, respectively.
+- SNIPE slows trackball movement until toggled off, another layer is selected from the menu, or you return to BASE. Scrolling takes priority over SNIPE while NAV is active.
+- Moving the trackball outside NAV switches to MOUSE, including from LAYERS, SYM or NUM, preserving SNIPE if active. MOUSE stays active until another layer is selected.
 - On MOUSE, S is left-click and R is right-click; hold a middle thumb to scroll. The other home-row modifiers pass through; Left Alt and Left Ctrl are unavailable on MOUSE.
 - On SYM, shifted numbers occupy the same left-hand positions as numbers on NUM, with home-row hold modifiers preserved. Dot is at the quote position. The thumb keys inherit their base bindings on all layers.
 - On NUM, the digits use keypad keycodes, with 0 on the left-pinky home key (A position). Depending on the host, Num Lock may need to be enabled for numeric input. The right home row provides keypad +, -, *, and / while retaining the home-row hold modifiers; = is on the bottom right pinky key.
-- ZMK Studio saved keymap changes can override the firmware keymap; reset them in Studio if necessary.
+- ZMK Studio saved keymap changes can override the firmware keymap; reset them in Studio if necessary, especially after the layer order changes.
 
 To regenerate the picture with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) 0.23.0:
 
 ```sh
 keymap -c keymap-drawer.config.yaml parse -z config/skinner39.keymap -c 10 \
-  -l COLEMAK BT SNIPE NAV SYM NUM MOUSE FN LAYERS SCROLL |
+  -l COLEMAK BT SNIPE SYM NUM MOUSE FN NAV LAYERS SCROLL |
   keymap -c keymap-drawer.config.yaml draw -j config/skinner39.json -o keymap.svg - \
     -s COLEMAK BT NAV SYM NUM MOUSE FN LAYERS
 ```

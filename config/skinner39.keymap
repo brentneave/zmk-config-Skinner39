@@ -6,11 +6,11 @@
 #define BASE 0
 #define BT 1
 #define SNIPE 2
-#define NAV 3
-#define SYM 4
-#define NUM 5
-#define MOUSE 6
-#define FN 7
+#define SYM 3
+#define NUM 4
+#define MOUSE 5
+#define FN 6
+#define NAV 7
 #define LAYERS 8
 #define SCROLL 9
 
@@ -23,7 +23,7 @@
 #define NAV_KEYS \
 &trans          &kp CAPSLOCK    &kp LS(LG(N4))      &kp LS(LC(LG(N4)))  &trans                                      &trans          &kp HOME        &kp PG_UP       &kp PG_DN       &kp END \
 &mt LSHIFT ESC  &mt LCTRL TAB   &mt LALT BSPC       &mt LGUI DEL        &trans                                      &trans          &mt RGUI LEFT   &mt RALT UP     &mt RCTRL DOWN  &mt RSHIFT RIGHT \
-&trans          &kp C_PREV      &kp C_PP            &kp C_NEXT          &trans                                      &trans          &kp RG(LEFT)    &kp RA(LEFT)    &kp RA(RIGHT)   &kp RG(RIGHT)
+&kp Z           &kp C_PREV      &kp C_PP            &kp C_NEXT          &trans                                      &trans          &kp RG(LEFT)    &kp RA(LEFT)    &kp RA(RIGHT)   &kp RG(RIGHT)
 
 &lt {
     tapping-term-ms = <280>;
@@ -56,7 +56,7 @@
     };
 
     macros {
-        // Clear other layers without interrupting the held menu and scrolling.
+        // Clear other layers without interrupting the held menu.
         select_layer: select_layer {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -76,8 +76,8 @@
             bindings = <
 &kp Q           &kp W           &kp F               &kp P               &kp G                                       &kp J           &kp L           &kp U         &kp Y           &kp SINGLE_QUOTE
 &mt LSHIFT A    &mt LCTRL R     &mt LALT S          &mt LGUI T          &kp D                                       &kp H           &mt RGUI N      &mt RALT E    &mt RCTRL I     &mt RSHIFT O
-&kp Z           &kp X           &kp C               &kp V               &kp B                                       &kp K           &kp M           &kp COMMA     &kp DOT         &kp SLASH
-&trans          &trans          &trans              &trans              &lt LAYERS ENTER &trans         &trans      &lt LAYERS SPACE                                                  &trans
+&lt LAYERS Z    &kp X           &kp C               &kp V               &kp B                                       &kp K           &kp M           &kp COMMA     &kp DOT         &lt LAYERS SLASH
+&trans          &trans          &trans              &trans              &lt NAV ENTER    &trans         &trans      &lt NAV SPACE                                                     &trans
             >;
         };
 
@@ -95,14 +95,6 @@
             label = "SNIPE";
             bindings = <
 TRANSPARENT_KEYS
-            >;
-        };
-
-        nav_layer {
-            label = "NAV";
-            bindings = <
-NAV_KEYS
-&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;
         };
 
@@ -146,13 +138,21 @@ NAV_KEYS
             >;
         };
 
+        nav_layer {
+            label = "NAV";
+            bindings = <
+NAV_KEYS
+&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
+            >;
+        };
+
         layer_menu_layer {
             label = "LAYERS";
             bindings = <
 &trans          &trans          &trans              &trans              &trans                                      &trans          &trans          &trans          &trans          &trans
-&sk LSHIFT      &sk LCTRL       &sk LALT            &sk LGUI            &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &trans
+&sk LSHIFT      &sk LCTRL       &sk LALT            &sk LGUI            &trans                                      &trans          &select_layer NAV &select_layer NUM &select_layer SYM &to BASE
 &trans          &trans          &trans              &trans              &trans                                      &trans          &select_layer BT &select_layer FN &tog SNIPE      &trans
-&trans          &trans          &trans              &trans              &to BASE        &trans          &trans      &to BASE                                                        &trans
+&trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;
         };
 

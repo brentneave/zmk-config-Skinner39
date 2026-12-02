@@ -9,6 +9,7 @@ parse_config:
     "&bt BT_SEL 3": "BT 3"
     "&tog 2": {t: SNIPE, h: toggle}
     "&to 0": BASE
+    "&nav_hold 7": NAV
     "&select_layer 0": BASE
     "&select_layer 1": {t: BT, h: lock}
     "&select_layer 3": {t: SYM, h: lock}

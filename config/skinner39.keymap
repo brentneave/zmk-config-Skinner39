@@ -40,16 +40,6 @@
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
-
-        base_combo {
-            timeout-ms = <50>;
-            key-positions = <34 37>;
-            bindings = <&to BASE>;
-        };
-    };
-
     behaviors {
         layer_off: layer_off {
             compatible = "zmk,behavior-toggle-layer";
@@ -119,9 +109,9 @@ NAV_KEYS
         symbol_layer {
             label = "SYM";
             bindings = <
-&trans          &trans          &trans              &trans              &trans                                      &kp GRAVE       &kp TILDE       &kp LPAR        &kp RPAR        &kp DOT
-&trans          &trans          &trans              &trans              &trans                                      &kp UNDERSCORE  &mt RGUI MINUS  &mt RALT LBKT   &mt RCTRL RBKT  &mt RSHIFT SEMI
-&trans          &trans          &trans              &trans              &trans                                      &kp PIPE        &kp BACKSLASH   &kp LBRC        &kp RBRC        &kp COLON
+&trans          &kp LS(N7)      &kp LS(N8)          &kp LS(N9)          &trans                                      &kp GRAVE       &kp TILDE       &kp LPAR        &kp RPAR        &kp DOT
+&mt LSHIFT LS(N0) &mt LCTRL LS(N4) &mt LALT LS(N5) &mt LGUI LS(N6)     &trans                                      &kp UNDERSCORE  &mt RGUI MINUS  &mt RALT LBKT   &mt RCTRL RBKT  &mt RSHIFT SEMI
+&trans          &kp LS(N1)      &kp LS(N2)          &kp LS(N3)          &trans                                      &kp PIPE        &kp BACKSLASH   &kp LBRC        &kp RBRC        &kp COLON
 &trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;
         };
@@ -129,9 +119,9 @@ NAV_KEYS
         number_layer {
             label = "NUM";
             bindings = <
-&trans          &kp N7          &kp N8              &kp N9              &trans                                      &trans          &trans          &trans          &trans          &trans
-&kp N0          &mt LCTRL N4    &mt LALT N5         &mt LGUI N6         &trans                                      &trans          &mt RGUI KP_PLUS &mt RALT KP_MINUS &mt RCTRL KP_MULTIPLY &mt RSHIFT KP_DIVIDE
-&trans          &kp N1          &kp N2              &kp N3              &trans                                      &trans          &trans          &trans          &trans          &kp EQUAL
+&trans          &kp KP_N7       &kp KP_N8           &kp KP_N9           &trans                                      &trans          &trans          &trans          &trans          &trans
+&kp KP_N0       &mt LCTRL KP_N4 &mt LALT KP_N5      &mt LGUI KP_N6      &trans                                      &trans          &mt RGUI KP_PLUS &mt RALT KP_MINUS &mt RCTRL KP_MULTIPLY &mt RSHIFT KP_DIVIDE
+&trans          &kp KP_N1       &kp KP_N2           &kp KP_N3           &trans                                      &trans          &trans          &trans          &trans          &kp EQUAL
 &trans          &trans          &trans              &trans              &trans          &trans          &trans      &trans                                                          &trans
             >;
         };

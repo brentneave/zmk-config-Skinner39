@@ -81,9 +81,9 @@ nice_view_spi: &spi2 {
 	status = "okay";
 	input-processors = <&auto_mouse 6 2>;
 
-	// Scrolling takes priority when NAV, SYM, NUM, LAYERS, SCROLL or MODS is active.
+	// Scrolling takes priority while LAYERS is active.
 	scroller {
-		layers = <3 4 5 8 9 10>;
+		layers = <8>;
 		input-processors = <&zip_xy_scaler 1 32>, <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_to_scroll_mapper>;
 	};
 	snipe {

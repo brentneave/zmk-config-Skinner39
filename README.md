@@ -71,7 +71,7 @@ https://www.baj.r.jp/battery/safety/safety16.html
 Small labels indicate hold actions or identify sticky, lock and toggle choices; ▽ means the binding is inherited from a lower layer, and unshaded blank keys are disabled. Shading indicates a typical held layer activator; layers can also be locked.
 
 - Tap the middle left thumb for Enter or the middle right thumb for Space. Hold either middle thumb for NAV and trackball scrolling; releasing it deactivates NAV without clearing other active layers.
-- Press both middle thumb keys within 100 ms and hold them for the layer menu. Releasing either thumb closes the menu.
+- Press both middle thumb keys within 100 ms and hold them for the layer menu. Releasing either thumb closes the menu and returns to BASE unless a layer key was pressed. SNIPE remains active if it was already on.
 - While holding the menu, use the home row: A = BASE, R = Bluetooth, S = FN, T = MOUSE, N = NAV, E = NUM, I toggles SNIPE and O = SYM. Release the thumbs to keep the selected layer locked.
 - SNIPE slows trackball movement until toggled off, even when changing layers or returning to BASE. Scrolling takes priority over SNIPE while NAV is active.
 - Moving the trackball outside NAV switches to MOUSE, including from LAYERS, SYM or NUM, preserving SNIPE if active. MOUSE stays active until another layer is selected.

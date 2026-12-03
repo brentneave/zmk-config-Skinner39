@@ -41,11 +41,21 @@
             key-positions = <34 37>;
             timeout-ms = <100>;
             layers = <BASE BT SNIPE SYM NUM MOUSE FN NAV SCROLL>;
-            bindings = <&mo LAYERS>;
+            bindings = <&layer_menu LAYERS>;
         };
     };
 
     behaviors {
+        layer_menu: layer_menu {
+            compatible = "skinner39,behavior-layer-menu";
+            #binding-cells = <1>;
+        };
+
+        menu_select: menu_select {
+            compatible = "skinner39,behavior-menu-select";
+            #binding-cells = <2>;
+        };
+
         ltap: ltap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -175,7 +185,7 @@ TRANSPARENT_KEYS
             label = "LAYERS";
             bindings = <
 &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans
-&lset BASE              &lset BT                &lset FN                &lset MOUSE             &trans                  &trans                  &lset NAV               &lset NUM               &tog SNIPE              &lset SYM
+&menu_select BASE 0     &menu_select BT 0       &menu_select FN 0       &menu_select MOUSE 0    &trans                  &trans                  &menu_select NAV 0      &menu_select NUM 0      &menu_select SNIPE 1    &menu_select SYM 0
 &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans
 &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans                  &trans
             >;

@@ -1,4 +1,7 @@
 parse_config:
+  zmk_preamble: |
+    #define KEYMAP_DRAWER
+    #define layer_menu mo
   raw_binding_map:
     "&mkp MB1": "CLICK L"
     "&mkp MB2": "CLICK R"
@@ -16,5 +19,13 @@ parse_config:
     "&lset 5": {t: MOUSE, h: lock}
     "&lset 6": {t: FN, h: lock}
     "&lset 7": {t: NAV, h: lock}
+    "&menu_select 0 0": BASE
+    "&menu_select 1 0": {t: BT, h: lock}
+    "&menu_select 2 1": {t: SNIPE, h: toggle}
+    "&menu_select 3 0": {t: SYM, h: lock}
+    "&menu_select 4 0": {t: NUM, h: lock}
+    "&menu_select 5 0": {t: MOUSE, h: lock}
+    "&menu_select 6 0": {t: FN, h: lock}
+    "&menu_select 7 0": {t: NAV, h: lock}
 draw_config:
   style_layer_activators: false
